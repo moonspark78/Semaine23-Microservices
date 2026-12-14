@@ -5,12 +5,12 @@ const server = gateway({
   routes: [
     {
       prefix: "/api/order",
-      target: "http://172.21.0.2:8081/",
+      target: "http://order:8081/",
       hooks: {}
     },
     {
       prefix: "/api/payment",
-      target: "http://172.21.0.3:8082/",
+      target: "http://payment:8082/",
       hooks: {}
     }
   ]
