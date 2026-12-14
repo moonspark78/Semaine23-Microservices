@@ -4,12 +4,12 @@ const port = 9001;
 const server = gateway({
   routes: [
     {
-      prefix: "/order",
+      prefix: "/api/order",
       target: "http://localhost:8081/",
       hooks: {}
     },
     {
-      prefix: "/payment",
+      prefix: "/api/payment",
       target: "http://localhost:8082/",
       hooks: {}
     }
