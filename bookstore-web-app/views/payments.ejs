@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Payments</title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+  <body>
+    <nav>
+      <a href="/inventory">Inventory</a> |
+      <a href="/orders">Orders</a> |
+      <a href="/payments">Payments</a>
+    </nav>
+    <h1>Payments List</h1>
+    <ul>
+      <% for(let payment of payments) { %>
+        <li>Order: <strong><%= payment.orderId %></strong> — <%= payment.amount %> € (<%= payment.method %>)</li>
+      <% } %>
+    </ul>
+    <h2>Create Payment:</h2>
+    <form action="/payments/add" method="POST">
+      <label for="orderId">Order ID</label>
+      <input type="text" name="orderId" required />
+      <label for="amount">Amount (€)</label>
+      <input type="number" step="0.01" name="amount" required />
+      <label for="method">Method</label>
+      <input type="text" name="method" value="CARD" required />
+      <button type="submit">Submit</button>
+    </form>
+  </body>
+</html>

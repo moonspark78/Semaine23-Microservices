@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Book Orders</title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+  <body>
+    <nav>
+      <a href="/inventory">Inventory</a> |
+      <a href="/orders">Orders</a> |
+      <a href="/payments">Payments</a>
+    </nav>
+    <h1>Orders List</h1>
+    <ul>
+      <% for(let order of orders) { %>
+        <li><strong><%= order.bookTitle %></strong> — Qty: <%= order.quantity %> (<%= order.status %>) [ID: <%= order.id %>]</li>
+      <% } %>
+    </ul>
+    <h2>Create Order:</h2>
+    <form action="/orders/add" method="POST">
+      <label for="bookTitle">Book Title</label>
+      <input type="text" name="bookTitle" required />
+      <label for="quantity">Quantity</label>
+      <input type="number" name="quantity" required />
+      <label for="status">Status</label>
+      <input type="text" name="status" value="PENDING" required />
+      <button type="submit">Submit</button>
+    </form>
+  </body>
+</html>

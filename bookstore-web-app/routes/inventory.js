@@ -2,10 +2,10 @@ const { Router } = require("express");
 const fetch = require("node-fetch");
 const router = Router();
 
-const BOOK_API_URL = process.env.BOOK_API_URL || "http://localhost:3000";
+const GATEWAY_URL = process.env.GATEWAY_URL || "http://localhost:9001";
 
 router.get("/", function (req, res) {
-  fetch(`${BOOK_API_URL}/books`)
+  fetch(`${GATEWAY_URL}/books`)
     .then((res) => res.json())
     .then((json) => {
       res.render("inventory", {
@@ -15,8 +15,7 @@ router.get("/", function (req, res) {
 });
 
 router.post("/add", function (req, res) {
-  console.log(req.body);
-  fetch(`${BOOK_API_URL}/books`, {
+  fetch(`${GATEWAY_URL}/books`, {
     method: "POST",
     body: JSON.stringify(req.body),
     headers: { "Content-Type": "application/json" },

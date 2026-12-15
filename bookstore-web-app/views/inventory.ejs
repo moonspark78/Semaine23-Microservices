@@ -5,6 +5,11 @@
     <link rel="stylesheet" href="/stylesheets/style.css" />
   </head>
   <body>
+    <nav>
+      <a href="/inventory">Inventory</a> |
+      <a href="/orders">Orders</a> |
+      <a href="/payments">Payments</a>
+    </nav>
     <h1>Book Inventory</h1>
     <ul>
       <% for(let book of books) { %>
@@ -14,10 +19,10 @@
     <h2>Add Book:</h2>
     <form action="/inventory/add" method="POST">
       <label for="title">Title</label>
-      <input type="text" name="title" />
+      <input type="text" name="title" required />
       <label for="author">Author</label>
-      <input type="text" name="author" />
-      <button type="submit" value="Submit">Submit</button>
+      <input type="text" name="author" required />
+      <button type="submit">Submit</button>
     </form>
   </body>
 </html>
