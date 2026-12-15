@@ -5,7 +5,7 @@ const config = {
   name: 'lbMicroBook',
   connector: 'mongodb',
   url: '',
-  host: '127.0.0.1',
+  host: process.env.MONGO_HOST || '127.0.0.1',
   port: 27017,
   user: '',
   password: '',
