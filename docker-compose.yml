@@ -1,0 +1,36 @@
+services:
+  mongo-book:
+    image: mongo:latest
+    container_name: mongo-book
+    ports:
+      - "27017:27017"
+    networks:
+      - bookstore-network
+
+  loopback-book:
+    build: ./loopback-bookstore_2
+    container_name: loopback-book
+    ports:
+      - "3000:3000"
+    environment:
+      - MONGO_HOST=mongo-book
+    depends_on:
+      - mongo-book
+    networks:
+      - bookstore-network
+
+  bookstore-front:
+    build: ./bookstore-web-app
+    container_name: bookstore-front
+    ports:
+      - "8080:8080"
+    environment:
+      - BOOK_API_URL=http://loopback-book:3000
+    depends_on:
+      - loopback-book
+    networks:
+      - bookstore-network
+
+networks:
+  bookstore-network:
+    driver: bridge
