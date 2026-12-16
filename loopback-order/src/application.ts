@@ -1,3 +1,4 @@
+import {RabbitMQConsumerService} from './services/rabbitmq.consumer.service';
 import {BootMixin} from '@loopback/boot';
 import {ApplicationConfig} from '@loopback/core';
 import {
@@ -23,6 +24,7 @@ export class LoopbackOrderApplication extends BootMixin(
 
     // Set up default home page
     this.static('/', path.join(__dirname, '../public'));
+    this.service(RabbitMQConsumerService);
 
     // Customize @loopback/rest-explorer configuration here
     this.configure(RestExplorerBindings.COMPONENT).to({
