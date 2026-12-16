@@ -11,26 +11,26 @@ export class RabbitMQConsumerService implements LifeCycleObserver {
 
   async listenToQueue() {
     try {
-      // Connexion à RabbitMQ
+      
       const connection = await amqp.connect('amqp://localhost');
       const channel = await connection.createChannel();
 
-      // Déclarer une file d'attente
+      
       const queue = 'inventory-delete-notifications';
       await channel.assertQueue(queue, {durable: false});
 
       console.log('En attente de notifications de suppression...');
 
-      // Écouter les messages
+      
       channel.consume(queue, msg => {
         if (msg) {
           const content = JSON.parse(msg.content.toString());
           console.log('Notification reçue :', content);
 
-          // Traiter la suppression
+          
           this.handleInventoryDelete(content.inventoryId);
 
-          channel.ack(msg); // Confirmer la réception du message
+          channel.ack(msg);
         }
       });
     } catch (error) {
