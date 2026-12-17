@@ -23,6 +23,11 @@ export async function generateMetadata({ params }) {
   };
 }
 
+async function getBuildTime() {
+  "use cache";
+  return new Date().toLocaleString("fr-FR");
+}
+
 export default async function UserDetailPage({ params }) {
   const { id } = await params;
   const user = users.find((u) => u.id === id);
@@ -31,7 +36,7 @@ export default async function UserDetailPage({ params }) {
     notFound();
   }
 
-  const buildTime = new Date().toLocaleString("fr-FR");
+  const buildTime = await getBuildTime();
 
   return (
     <main className="container section">

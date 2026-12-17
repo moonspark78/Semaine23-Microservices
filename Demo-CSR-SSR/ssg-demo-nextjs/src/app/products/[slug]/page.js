@@ -23,6 +23,10 @@ export async function generateMetadata({ params }) {
     description: product.description,
   };
 }
+async function getBuildTime() {
+  "use cache";
+  return new Date().toLocaleString("fr-FR");
+}
 
 export default async function ProductPage({ params }) {
   const { slug } = await params;
@@ -32,7 +36,7 @@ export default async function ProductPage({ params }) {
     notFound();
   }
 
-  const buildTime = new Date().toLocaleString("fr-FR");
+const buildTime = await getBuildTime();
 
   return (
     <main className="container section">
